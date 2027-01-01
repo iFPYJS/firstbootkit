@@ -1,25 +1,30 @@
 # FirstBootKit
 
-面向 Windows 10 / Windows 11 装机场景的首次启动自动化部署工具（当前版本：**v5.58**）。把「装驱动、烤机测试、补运行库、收尾清理」直接烤进系统镜像，机器装完系统第一次进桌面就自动跑完。
+面向 Windows 10 / Windows 11 装机场景的自动化部署套件，本仓库同时包含两部分开源源码：
 
-- **作者主页与完整教程**：[与雨（withrain）](https://withrain.com/)
-- **配套使用文章**：[自动部署工具：装完系统自动装驱动、烤机、补运行库（FirstBootKit）](https://withrain.com/posts/auto-deploy-windows-image/)
-- **便携烘焙工具介绍**：[FirstBootKit 烘焙便携版：一个 exe 烤好自动部署镜像](https://withrain.com/posts/firstbootkit-bake-portable/)
-- **配套装机工具**：DeployPE（PE 下自动分区与释放镜像，见 [DeployPE 教程](https://withrain.com/posts/deploype-auto-install/)）
+1. **首次启动自动化部署工具（FirstBootKit v5.58，仓库根目录）**：把「装驱动、烤机测试、补运行库、收尾清理」烤进系统镜像，装完系统第一次进桌面自动跑完。
+2. **镜像烘焙便携版（v1.6，`portable-baker/` 子目录）**：把「烤镜像」做成薄壳 + 载荷的便携工具，换台机器不用重装 Python 环境，直接给现有 WIM 镜像注入 FirstBootKit。
 
-## 它解决什么问题
+- **作者主页**：[与雨（withrain）](https://withrain.com/)
+- **FirstBootKit 部署教程**：[自动部署工具：装完系统自动装驱动、烤机、补运行库](https://withrain.com/posts/auto-deploy-windows-image/)
+- **烘焙便携版教程**：[FirstBootKit 烘焙便携版：一个 exe 烤好自动部署镜像](https://withrain.com/posts/firstbootkit-bake-portable/)
+- **配套 PE 自动装机工具**：[DeployPE（GitHub）](https://github.com/iFPYJS/deploype) / [使用教程](https://withrain.com/posts/deploype-auto-install/)
 
-装完 Windows 之后，通常还要手动找驱动、补运行库、跑烤机测试、清理临时文件，单台机器还好，批量装机或者经常折腾系统就很耗时间。FirstBootKit 的做法是在装机前把脚本和配置烤进 WIM 镜像：
+## 一、它解决什么问题
+
+装完 Windows 后，通常还要手动找驱动、补运行库、跑稳定性测试、清理临时文件。单台机器凑合能忍，经常重装或批量装机就很耗时间。FirstBootKit 的做法是在装机前把脚本烤进 WIM 镜像，让系统第一次进桌面时自己把收尾活干完：
 
 - 首次进桌面自动识别硬件并静默安装驱动
-- 自动进行 CPU 与内存稳定性测试，汇总核心指标
+- 自动进行 CPU 与内存稳定性测试，汇总核心指标（含频率采样与异常降频判定）
 - 自动补齐常用运行库（VC++、DirectX 等，需自行准备对应安装包）
-- 部署结束后自动执行收尾清理，减少残留与黑窗干扰
-- 内置防重入与异常中断检测，避免重复执行
+- 收尾阶段自动执行清理，尽量做到无黑窗、无残留
+- 内置防重入（`.running` PID 判活）与异常中断恢复提示，避免重复跑或卡死
 
-## 仓库目录说明
+## 二、仓库目录结构
 
-本仓库**仅包含核心脚本与文档**，不包含 Windows 系统镜像（`*.wim` / `*.iso`）以及第三方闭源工具二进制文件（`wimlib`、`HWiNFO`、`LHM`、`VcAIO`、`DxSetup` 等）。
+本仓库**仅包含核心源码、脚本与文档**，不包含 Windows 系统镜像（`*.wim` / `*.iso`）、编译后的 `.exe` / `.dll` 以及第三方闭源工具二进制文件（`wimlib`、`HWiNFO`、`LHM`、`VcAIO`、`DxSetup` 等）。
+
+### 根目录：FirstBootKit 部署主线（v5.58）
 
 | 文件 | 说明 |
 |---|---|
@@ -33,15 +38,26 @@
 | `gen_cmd.py` | 命令脚本生成辅助工具 |
 | `运行烘焙工具.cmd` | 烘焙入口批处理 |
 
-## 编码与环境提醒
+### `portable-baker/`：FirstBootKit 烘焙便携版源码（v1.6）
+
+把烘焙流程做成可携式工具，核心采用「薄壳启动器 + 载荷目录」结构，解决带 tkinter 的 PyInstaller 单文件启动过慢的问题。
+
+| 文件 / 目录 | 说明 |
+|---|---|
+| `bake_portable_gui.py` | 便携版 GUI 主界面 |
+| `portable_boot.py` / `portable_common.py` / `portable_ui.py` | 启动引导、公共逻辑与界面组件 |
+| `pack.py` / `payload_MANIFEST.txt` | 载荷打包脚本与文件清单 |
+| `assets_src/firpe_bake_tool_portable.py` | 便携版内置的镜像烘焙核心 |
+| `assets_src/FirstBootLauncher.cmd` | 首次启动触发脚本源码 |
+| `logo/` | 图标生成与调整脚本（`make_logo.py`、`make_logo2.py`、`tune_flame.py`） |
+| `bench_compress.py` / `selftest_boot.py` / `verify_*.py` | 压缩基准、启动自检与各类功能校验脚本 |
+
+## 三、编码与使用提醒
 
 - `.cmd` 文件请保持 **GBK 无 BOM + CRLF** 行尾，裸 LF 在 Windows CMD 中可能直接闪退。
 - `.ps1` 文件请保持 **UTF-8 BOM + CRLF** 行尾。
-- 使用前请自备合规的 Windows 10 / 11 镜像及所需第三方运行库/硬件检测工具，并在测试机或虚拟机上验证后再用于主力环境。
-
-## 更多内容与交流
-
-更多自托管、Windows 装机、远程唤醒与自动化折腾记录，见主站 **[https://withrain.com](https://withrain.com/)**，有问题也可以去 [留言板](https://withrain.com/guestbook/) 交流。
+- 实际使用前请自备合规的 Windows 10 / 11 镜像以及所需的第三方运行库和检测工具，并先在虚拟机或备用机上验证。
+- 遇到问题或想看更完整的图文步骤，可以去主站 **[https://withrain.com](https://withrain.com/)** 或 [留言板](https://withrain.com/guestbook/) 交流。
 
 ## 许可
 
