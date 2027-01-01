@@ -1,0 +1,26 @@
+# System images & archives
+*.wim
+*.esd
+*.iso
+*.zip
+*.7z
+*.rar
+
+# Binaries
+*.exe
+*.dll
+
+# Backups & logs
+*.bak
+*.bak*
+*.orig_*
+*.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
