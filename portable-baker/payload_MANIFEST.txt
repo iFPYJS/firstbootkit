@@ -1,0 +1,20 @@
+FirstBootKit 便携版载荷清单
+生成时间: 2026-12-18 17:15:17
+载荷版本: v1.6（2026-12-18 同步：镜像 v5.58 / AMD 等待判据改 AIDA64 进程占用）
+驱动总裁完整版(含旧平台): 否 —— 已略去 Win7x64、Win7x86、Win10x86、WinXPx86
+
+FirstBootKit/FirstBootOrchestrator.ps1        179.56 KB  <- D:\WorkBuddy\FirPE\FirstBootKit\FirstBootOrchestrator.ps1
+FirstBootKit/manual_cleanup.cmd                 6.35 KB  <- D:\WorkBuddy\FirPE\FirstBootKit\manual_cleanup.cmd
+FirstBootKit/popup_dismiss.ps1                  3.50 KB  <- D:\WorkBuddy\FirPE\FirstBootKit\popup_dismiss.ps1
+FirstBootKit/SetupComplete.cmd                    362 B  <- D:\WorkBuddy\FirPE\FirstBootKit\SetupComplete.cmd
+FirstBootKit/FirstBootLauncher.cmd                788 B  <- D:\桌面\FirstBootKitBake\assets_src\FirstBootLauncher.cmd
+FirstBootKit/wimlib                             1.35 MB  <- D:\WorkBuddy\FirPE\FirstBootKit\wimlib
+FirstBootKit/LHM                               12.18 MB  <- D:\WorkBuddy\FirPE\FirstBootKit\LHM
+FirstBootKit/VcAIO                             30.69 MB  <- D:\WorkBuddy\FirPE\FirstBootKit\VcAIO
+FirstBootKit/DxSetup                           98.16 MB  <- D:\WorkBuddy\FirPE\FirstBootKit\DxSetup
+tools/firpe_bake_tool.py                       67.63 KB  <- D:\桌面\FirstBootKitBake\assets_src\firpe_bake_tool_portable.py
+tools/DrvCe                                   293.61 MB  <- D:\桌面\临时\驱动总裁免登录版
+tools/AIDA64                                   67.86 MB  <- D:\桌面\临时\图吧工具箱202601\tools\综合检测\AIDA64
+tools/tm5                                     127.28 KB  <- D:\桌面\桌面自动化镜像工具\tm5
+
+合计 504.24 MB
