@@ -32,15 +32,15 @@
 |---|---|
 | ![FirstBootKit 并行烤机测试实时温度](https://img.withrain.com/i/2026/09/07/vq6zpb-0.webp) | ![FirstBootKit 运行结果汇总框](https://img.withrain.com/i/2026/09/07/vq93k7-0.webp) |
 
-### 烘焙便携版（`portable-baker/`）界面实拍
+### 烘焙便携版（`portable-baker/`）最新真实界面（v1.6）
 
-| 主界面与实时配置预览 | 自动识别 Win11 镜像与版本列表 |
+| 主界面与实时配置预览（v1.6） | 烘焙进度 72% 与组件写入状态（v1.6） |
 |---|---|
-| ![FirstBootKit 烘焙便携版主界面](https://img.withrain.com/i/2026/10/13/featr4-0.webp) | ![烘焙便携版识别 Win11 镜像](https://img.withrain.com/i/2026/10/13/feb6kf-0.webp) |
+| ![FirstBootKit 烘焙便携版 v1.6 主界面](https://img.withrain.com/i/2027/01/01/12vuakm-0.webp) | ![烘焙便携版 v1.6 烘焙进行中](https://img.withrain.com/i/2027/01/01/12vuh2t-0.webp) |
 
-| 模块独立开关与烤机时长设置 | 烘焙进度条与组件写入状态 |
+| 模块独立开关与烤机时长设置 | 自动识别 Win11 镜像与版本列表 |
 |---|---|
-| ![烘焙便携版模块开关页](https://img.withrain.com/i/2026/10/13/febauf-0.webp) | ![烘焙便携版烘焙进行中](https://img.withrain.com/i/2026/10/13/febiqh-0.webp) |
+| ![烘焙便携版模块开关页](https://img.withrain.com/i/2026/10/13/febauf-0.webp) | ![烘焙便携版识别 Win11 镜像](https://img.withrain.com/i/2026/10/13/feb6kf-0.webp) |
 
 ## 三、仓库目录结构
 
