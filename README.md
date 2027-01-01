@@ -22,25 +22,25 @@
 
 ## 二、项目界面展示
 
-### FirstBootKit 首次进桌面自动部署实拍
+### FirstBootKit 主程序（v5.58）界面预览
 
-| 进桌面自动启动并识别硬件 | 自动调用驱动总裁静默装驱动 |
+> 以下两张为依据 `FirstBootOrchestrator.ps1`（v5.58）真实布局、配色与字段生成的 1:1 界面预览。
+
+| 主部署界面（硬件识别 + 驱动完成 + 并行烤机） | 部署完成汇总框（耗时 / 温度 / 频率 / 无残留） |
 |---|---|
-| ![FirstBootKit 进桌面自动弹出识别硬件](https://img.withrain.com/i/2026/09/07/vq4pp6-0.webp) | ![FirstBootKit 调用驱动总裁自动安装硬件驱动](https://img.withrain.com/i/2026/09/07/vxcz8u-0.webp) |
+| ![FirstBootKit v5.58 主部署界面](https://img.withrain.com/i/2027/01/01/12z0g4t-0.webp) | ![FirstBootKit v5.58 运行数据汇总框](https://img.withrain.com/i/2027/01/01/12z0oen-0.webp) |
 
-| AIDA64 + TM5 并行烤机测试 | 补齐运行库与结果汇总 |
+### 烘焙便携版（`portable-baker/`，v1.6）真实界面
+
+> 以下四张基于 `bake_portable_gui.py`（v1.6）真实 GUI 渲染，在纯内存模拟选中 Win11 24H2 镜像状态下截取。
+
+| (1) 源与系统（已识别 Win11 24H2，预览完整） | (2) 模块开关（组件 / 优化项 / 烤机时长） |
 |---|---|
-| ![FirstBootKit 并行烤机测试实时温度](https://img.withrain.com/i/2026/09/07/vq6zpb-0.webp) | ![FirstBootKit 运行结果汇总框](https://img.withrain.com/i/2026/09/07/vq93k7-0.webp) |
+| ![烘焙便携版 v1.6 源与系统界面](https://img.withrain.com/i/2027/01/01/12z0r8i-0.webp) | ![烘焙便携版 v1.6 模块开关界面](https://img.withrain.com/i/2027/01/01/12z11cp-0.webp) |
 
-### 烘焙便携版（`portable-baker/`）最新真实界面（v1.6）
-
-| 主界面与实时配置预览（v1.6） | 烘焙进度 72% 与组件写入状态（v1.6） |
+| (4) 确认烘焙（绿字就绪与操作按钮） | 烘焙进行中（72% 进度与组件写入状态） |
 |---|---|
-| ![FirstBootKit 烘焙便携版 v1.6 主界面](https://img.withrain.com/i/2027/01/01/12vuakm-0.webp) | ![烘焙便携版 v1.6 烘焙进行中](https://img.withrain.com/i/2027/01/01/12vuh2t-0.webp) |
-
-| 模块独立开关与烤机时长设置 | 自动识别 Win11 镜像与版本列表 |
-|---|---|
-| ![烘焙便携版模块开关页](https://img.withrain.com/i/2026/10/13/febauf-0.webp) | ![烘焙便携版识别 Win11 镜像](https://img.withrain.com/i/2026/10/13/feb6kf-0.webp) |
+| ![烘焙便携版 v1.6 确认烘焙界面](https://img.withrain.com/i/2027/01/01/12z15qh-0.webp) | ![烘焙便携版 v1.6 进度 72% 界面](https://img.withrain.com/i/2027/01/01/12z1blt-0.webp) |
 
 ## 三、仓库目录结构
 
