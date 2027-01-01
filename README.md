@@ -22,13 +22,17 @@
 
 ## 二、项目界面展示
 
-### FirstBootKit 主程序（v5.58）界面预览
+### FirstBootKit 实机运行截图
 
-> 以下两张为依据 `FirstBootOrchestrator.ps1`（v5.58）真实布局、配色与字段生成的 1:1 界面预览。
+> 以下四张均为真实装机环境实拍截图（拍摄于 `v5.27`，当前仓库源码已迭代至 `v5.58`，核心界面风格保持一致）。
 
-| 主部署界面（硬件识别 + 驱动完成 + 并行烤机） | 部署完成汇总框（耗时 / 温度 / 频率 / 无残留） |
+| 首次进桌面自动弹出并识别硬件 | 自动调用驱动总裁静默安装驱动 |
 |---|---|
-| ![FirstBootKit v5.58 主部署界面](https://img.withrain.com/i/2027/01/01/12z0g4t-0.webp) | ![FirstBootKit v5.58 运行数据汇总框](https://img.withrain.com/i/2027/01/01/12z0oen-0.webp) |
+| ![FirstBootKit 进桌面自动弹出识别硬件](https://img.withrain.com/i/2026/09/07/vq4pp6-0.webp) | ![FirstBootKit 调用驱动总裁自动安装硬件驱动](https://img.withrain.com/i/2026/09/07/vxcz8u-0.webp) |
+
+| AIDA64 + TM5 并行烤机实拍 | 部署完成与结果汇总实拍 |
+|---|---|
+| ![FirstBootKit 并行烤机测试实时温度](https://img.withrain.com/i/2026/09/07/vq6zpb-0.webp) | ![FirstBootKit 运行结果汇总框](https://img.withrain.com/i/2026/09/07/vq93k7-0.webp) |
 
 ### 烘焙便携版（`portable-baker/`，v1.6）真实界面
 
