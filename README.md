@@ -20,7 +20,29 @@
 - 收尾阶段自动执行清理，尽量做到无黑窗、无残留
 - 内置防重入（`.running` PID 判活）与异常中断恢复提示，避免重复跑或卡死
 
-## 二、仓库目录结构
+## 二、项目界面展示
+
+### FirstBootKit 首次进桌面自动部署实拍
+
+| 进桌面自动启动并识别硬件 | 自动调用驱动总裁静默装驱动 |
+|---|---|
+| ![FirstBootKit 进桌面自动弹出识别硬件](https://img.withrain.com/i/2026/09/07/vq4pp6-0.webp) | ![FirstBootKit 调用驱动总裁自动安装硬件驱动](https://img.withrain.com/i/2026/09/07/vxcz8u-0.webp) |
+
+| AIDA64 + TM5 并行烤机测试 | 补齐运行库与结果汇总 |
+|---|---|
+| ![FirstBootKit 并行烤机测试实时温度](https://img.withrain.com/i/2026/09/07/vq6zpb-0.webp) | ![FirstBootKit 运行结果汇总框](https://img.withrain.com/i/2026/09/07/vq93k7-0.webp) |
+
+### 烘焙便携版（`portable-baker/`）界面实拍
+
+| 主界面与实时配置预览 | 自动识别 Win11 镜像与版本列表 |
+|---|---|
+| ![FirstBootKit 烘焙便携版主界面](https://img.withrain.com/i/2026/10/13/featr4-0.webp) | ![烘焙便携版识别 Win11 镜像](https://img.withrain.com/i/2026/10/13/feb6kf-0.webp) |
+
+| 模块独立开关与烤机时长设置 | 烘焙进度条与组件写入状态 |
+|---|---|
+| ![烘焙便携版模块开关页](https://img.withrain.com/i/2026/10/13/febauf-0.webp) | ![烘焙便携版烘焙进行中](https://img.withrain.com/i/2026/10/13/febiqh-0.webp) |
+
+## 三、仓库目录结构
 
 本仓库**仅包含核心源码、脚本与文档**，不包含 Windows 系统镜像（`*.wim` / `*.iso`）、编译后的 `.exe` / `.dll` 以及第三方闭源工具二进制文件（`wimlib`、`HWiNFO`、`LHM`、`VcAIO`、`DxSetup` 等）。
 
@@ -52,7 +74,7 @@
 | `logo/` | 图标生成与调整脚本（`make_logo.py`、`make_logo2.py`、`tune_flame.py`） |
 | `bench_compress.py` / `selftest_boot.py` / `verify_*.py` | 压缩基准、启动自检与各类功能校验脚本 |
 
-## 三、编码与使用提醒
+## 四、编码与使用提醒
 
 - `.cmd` 文件请保持 **GBK 无 BOM + CRLF** 行尾，裸 LF 在 Windows CMD 中可能直接闪退。
 - `.ps1` 文件请保持 **UTF-8 BOM + CRLF** 行尾。
